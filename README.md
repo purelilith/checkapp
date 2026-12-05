@@ -2,6 +2,15 @@
 
 Android-приложение для быстрой проверки состава продуктов и косметики прямо в магазине. Находит пищевые добавки (E-коды) и косметические ингредиенты, показывает их статус и влияние на здоровье, а также работает локально на устройстве без интернета.
 
+## Скриншоты
+
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/e3cf7bc0-50d5-45e1-8bcc-1eb4dce221e2" />
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/70446c02-7407-4dac-ba5c-4ebced4b6440" />
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/99bc0811-3b56-4249-973c-c67e3901b65c" />
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/a27deec6-7cc5-4fd8-8619-66a390a7421e" />
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/05b9f48e-23c5-4afe-aef1-3adc83464315" />
+<img width="150" height="300" alt="изображение" src="https://github.com/user-attachments/assets/2497eed3-abfc-4357-9fbc-83eab1f54838" />
+
 ## Возможности
 
 ### Распознавание и проверка состава
