@@ -2,36 +2,34 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:fillViewport="true"
-    android:layout_height="match_parent">
+    android:scrollbars="none">
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#EAEAEA"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingTop="20dp"
-            android:paddingStart="5dp"
-            android:paddingEnd="5dp"
-            android:paddingBottom="20dp">
+            android:layout_height="48dp">
 
             <ImageButton
                 android:id="@+id/backButton"
-                android:layout_width="70dp"
-                android:contentDescription="Back"
-                android:layout_height="70dp"
-                android:src="@drawable/ic_back_btn"
-                android:background="@drawable/btn_more_bg_selector"
-                android:scaleType="centerInside"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
-            </ImageButton>
-
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icon_btn"
+                android:contentDescription="Назад"
+                android:scaleType="center"
+                android:src="@drawable/ic_arrow_back"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/text_primary" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.cardview.widget.CardView
@@ -39,7 +37,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            app:cardCornerRadius="24dp"
+            app:cardBackgroundColor="@color/verdict_unknown_bg"
+            app:cardCornerRadius="32dp"
             app:cardElevation="0dp">
 
             <LinearLayout
@@ -47,27 +46,28 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp">
-
+                android:padding="28dp">
 
                 <TextView
                     android:id="@+id/verdictTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/geologica_auto_medium"
+                    android:fontFamily="@font/geologica_semibold"
+                    android:gravity="center"
                     android:text="АНАЛИЗИРУЕМ..."
-                    android:textColor="#000000"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="24sp" />
 
                 <TextView
                     android:id="@+id/verdictSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:alpha="0.7"
-                    android:textColor="@color/black"
+                    android:layout_marginTop="6dp"
+                    android:alpha="0.75"
                     android:fontFamily="@font/geologica_regular"
+                    android:gravity="center"
                     android:text="Найдено 0 совпадений"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -75,21 +75,19 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:textSize="18sp"
-            android:textColor="@color/black"
-            android:fontFamily="@font/geologica_regular"
-            android:layout_marginBottom="12dp"
-            android:text="Детальный разбор состава:"
-            android:textStyle="bold" />
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="14dp"
+            android:fontFamily="@font/geologica_semibold"
+            android:text="Детальный разбор состава"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/resultRecyclerView"
-            android:nestedScrollingEnabled="false"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:clipToPadding="false"
-            android:paddingBottom="20dp" />
-
+            android:nestedScrollingEnabled="false"
+            android:paddingBottom="8dp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

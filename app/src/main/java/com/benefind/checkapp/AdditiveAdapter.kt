@@ -25,11 +25,12 @@ class AdditiveAdapter(private var items: MutableList<Additive>) :
         val additive = items[position]
         val context = holder.itemView.context
 
-        val statusColor = when (additive.legality) {
-            "Безопасен", "Разрешен" -> Color.parseColor("#3FB500") // зеленый
-            "Вреден" -> Color.parseColor("#FF9800")               // оранжевый
-            else -> Color.parseColor("#D42C2C")                    // красный
-        }
+        val statusColor = ContextCompat.getColor(context, when (additive.legality) {
+            "Безопасен", "Разрешен" -> R.color.status_safe // зеленый
+            "Вреден" -> R.color.status_warn                // оранжевый
+            else -> R.color.status_danger                  // красный
+        })
+        val textColor = ContextCompat.getColor(context, R.color.text_primary)
 
         if (additive.category == "COSMETIC") {
             holder.binding.codeTextView.text = ""
@@ -46,7 +47,7 @@ class AdditiveAdapter(private var items: MutableList<Additive>) :
             holder.binding.codeTextView.visibility = View.VISIBLE
 
             holder.binding.nameTextView.text = additive.name
-            holder.binding.nameTextView.setTextColor(Color.BLACK)
+            holder.binding.nameTextView.setTextColor(textColor)
         }
         else {
             holder.binding.codeTextView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null)
@@ -56,7 +57,7 @@ class AdditiveAdapter(private var items: MutableList<Additive>) :
             holder.binding.codeTextView.visibility = View.VISIBLE
 
             holder.binding.nameTextView.text = additive.code
-            holder.binding.nameTextView.setTextColor(Color.BLACK)
+            holder.binding.nameTextView.setTextColor(textColor)
         }
         val clickListener = View.OnClickListener {
             val intent = Intent(context, AdditiveDetailActivity::class.java).apply {
@@ -65,6 +66,7 @@ class AdditiveAdapter(private var items: MutableList<Additive>) :
             context.startActivity(intent)
         }
         holder.binding.arrowImageView.setOnClickListener(clickListener)
+        holder.itemView.setOnClickListener(clickListener)
     }
 
     fun updateList(newList: List<Additive>) {

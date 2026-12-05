@@ -49,7 +49,6 @@ class OCRActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
         setContentView(R.layout.activity_ocr)
 
         backButtonOCR = findViewById(R.id.backButtonOCR)

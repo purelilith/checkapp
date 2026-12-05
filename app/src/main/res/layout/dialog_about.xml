@@ -1,54 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:gravity="center_horizontal"
-    android:background="@drawable/blocks_btns_style">
-
-<View
-    android:layout_width="40dp"
-    android:layout_height="4dp"
-    android:layout_gravity="center"
-    android:layout_marginBottom="20dp"
-    android:background="#D1D1D1" />
-
-<TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="CheckApp"
-    android:textSize="28sp"
-    android:textColor="#000000"
-    android:fontFamily="@font/geologica_semibold"
-    android:layout_marginBottom="8dp" />
-
-<TextView
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:fontFamily="@font/geologica_regular"
-    android:gravity="center"
-    android:text="Приложение создано для быстрой проверки состава продуктов и косметики на наличие вредных компонентов и пищевых добавок.\n\nБерегите своё здоровье!"
-    android:textColor="#333333"
-    android:textSize="18sp"
-    android:lineSpacingExtra="4dp" />
+    android:layout_height="wrap_content">
 
-<Button
-    android:id="@+id/closeAboutBtn"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:foreground="?android:attr/selectableItemBackground"
-    android:layout_marginTop="30dp"
-    app:backgroundTint="@null"
-    android:background="@drawable/btns_green"
-    android:text="Закрыть"
-    android:textAllCaps="false"
-    android:textColor="#FFFFFF"
-    android:textSize="20sp"
-    android:fontFamily="@font/geologica_auto_medium" />
-</LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sheet"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_handle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:fontFamily="@font/geologica_semibold"
+            android:text="CheckApp"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/geologica_regular"
+            android:lineSpacingExtra="4dp"
+            android:text="Приложение создано для быстрой проверки состава продуктов и косметики на наличие вредных компонентов и пищевых добавок.\n\nБерегите своё здоровье!"
+            android:textColor="@color/text_secondary"
+            android:textSize="17sp" />
+
+        <Button
+            android:id="@+id/closeAboutBtn"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_btn_primary"
+            android:fontFamily="@font/geologica_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:stateListAnimator="@null"
+            android:text="Закрыть"
+            android:textAllCaps="false"
+            android:textColor="@color/btn_primary_text"
+            android:textSize="18sp"
+            app:backgroundTint="@null" />
+    </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -13,7 +13,6 @@ class ManualInputActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.parseColor("#EAEAEA")
         binding = ActivityManualInputBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

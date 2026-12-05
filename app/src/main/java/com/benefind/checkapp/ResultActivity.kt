@@ -4,6 +4,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.annotation.ColorRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
@@ -17,7 +18,6 @@ class ResultActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_result)
-        window.statusBarColor = Color.parseColor("#EAEAEA")
 
         val backButton = findViewById<ImageButton>(R.id.backButton)
         val verdictCard = findViewById<CardView>(R.id.verdictCard)
@@ -55,18 +55,18 @@ class ResultActivity : AppCompatActivity() {
                     hasDanger -> {
                         val title = if (isCosmetic) "ЕСТЬ ОПАСНЫЕ КОМПОНЕНТЫ" else "ЕСТЬ ОПАСНЫЕ ДОБАВКИ"
                         setVerdict(verdictCard, verdictTitle, verdictSubtitle,
-                            title, "#D42C2C", "#FFEBEE",
+                            title, R.color.status_danger, R.color.verdict_danger_bg,
                             "В составе обнаружены опасные вещества")
                     }
                     hasHarm -> {
                         val title = if (isCosmetic) "ЕСТЬ ВРЕДНЫЕ КОМПОНЕНТЫ" else "ЕСТЬ ВРЕДНЫЕ ДОБАВКИ"
                         setVerdict(verdictCard, verdictTitle, verdictSubtitle,
-                            title, "#FF6E00", "#FFDFB7",
+                            title, R.color.status_warn, R.color.verdict_warn_bg,
                             "В составе обнаружены вредные вещества")
                     }
                     else -> {
                         setVerdict(verdictCard, verdictTitle, verdictSubtitle,
-                            "БЕЗОПАСНЫЙ СОСТАВ", "#3FB500", "#F1F8E9",
+                            "БЕЗОПАСНЫЙ СОСТАВ", R.color.status_safe, R.color.verdict_safe_bg,
                             "Найдено ${matchedItems.size} известных компонентов")
                     }
                 }
@@ -76,7 +76,7 @@ class ResultActivity : AppCompatActivity() {
 
             } else {
                 setVerdict(verdictCard, verdictTitle, verdictSubtitle,
-                    "НЕ РАСПОЗНАНО", "#757575", "#F5F5F5",
+                    "НЕ РАСПОЗНАНО", R.color.text_secondary, R.color.verdict_unknown_bg,
                     "В базе пока нет данных об этих компонентах")
             }
         }
@@ -85,10 +85,10 @@ class ResultActivity : AppCompatActivity() {
     }
 
     private fun setVerdict(card: CardView, title: TextView, subtitle: TextView,
-                           text: String, textColor: String, bgColor: String, subText: String) {
+                           text: String, @ColorRes textColor: Int, @ColorRes bgColor: Int, subText: String) {
         title.text = text
-        title.setTextColor(Color.parseColor(textColor))
-        card.setCardBackgroundColor(Color.parseColor(bgColor))
+        title.setTextColor(ContextCompat.getColor(this, textColor))
+        card.setCardBackgroundColor(ContextCompat.getColor(this, bgColor))
         subtitle.text = subText
     }
 }

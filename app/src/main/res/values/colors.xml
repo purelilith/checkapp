@@ -2,4 +2,32 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Основа -->
+    <color name="bg">#FFFFFF</color>
+    <color name="surface">#F3EFFF</color>
+    <color name="surface_alt">#E6DEFF</color>
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#6B6680</color>
+    <color name="divider">#1A000000</color>
+
+    <!-- Кнопки: чёрная «таблетка» (в тёмной теме — белая) -->
+    <color name="btn_primary">#0A0A0C</color>
+    <color name="btn_primary_text">#FFFFFF</color>
+
+    <!-- Цветные карточки (одинаковые в обеих темах, текст на них всегда тёмный) -->
+    <color name="lilac">#C9B6FF</color>
+    <color name="card_orange">#FFB85C</color>
+    <color name="card_blue">#8F9DFF</color>
+    <color name="card_pink">#FF6FC9</color>
+    <color name="on_card">#000000</color>
+
+    <!-- Статусы -->
+    <color name="status_safe">#2E9E00</color>
+    <color name="status_warn">#E67E00</color>
+    <color name="status_danger">#D42C2C</color>
+    <color name="verdict_safe_bg">#E4F7D6</color>
+    <color name="verdict_warn_bg">#FFE7C7</color>
+    <color name="verdict_danger_bg">#FFDAD9</color>
+    <color name="verdict_unknown_bg">#ECE9F5</color>
 </resources>

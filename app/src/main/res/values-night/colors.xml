@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0A0A0C</color>
+    <color name="surface">#1A1A20</color>
+    <color name="surface_alt">#2B2B36</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A9A5B8</color>
+    <color name="divider">#33FFFFFF</color>
+
+    <color name="btn_primary">#FFFFFF</color>
+    <color name="btn_primary_text">#000000</color>
+
+    <color name="status_safe">#5EDB1F</color>
+    <color name="status_warn">#FFA733</color>
+    <color name="status_danger">#FF6B6B</color>
+    <color name="verdict_safe_bg">#12250A</color>
+    <color name="verdict_warn_bg">#2B1B05</color>
+    <color name="verdict_danger_bg">#2B0D0E</color>
+    <color name="verdict_unknown_bg">#1F1D26</color>
+</resources>

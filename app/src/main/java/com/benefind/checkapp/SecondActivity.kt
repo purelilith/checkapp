@@ -14,7 +14,6 @@ class SecondActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_second)
-        window.statusBarColor = ContextCompat.getColor(this, R.color.white)
 
         val moreBtn = findViewById<ImageButton>(R.id.moreBtnSecond)
         val finishButton = findViewById<ImageButton>(R.id.backButtonSecond)
@@ -54,7 +53,7 @@ class SecondActivity : AppCompatActivity() {
             listPopupWindow.setBackgroundDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    R.drawable.blocks_btns_style
+                    R.drawable.bg_card
                 )
             )
 
@@ -84,6 +83,7 @@ class SecondActivity : AppCompatActivity() {
 
         dialog.setContentView(view)
         dialog.show()
+        makeSheetTransparent(dialog)
     }
 
     private fun showAboutDialog() {
@@ -96,5 +96,12 @@ class SecondActivity : AppCompatActivity() {
 
         dialog.setContentView(view)
         dialog.show()
+        makeSheetTransparent(dialog)
+    }
+
+    // у шторки свой фон-подложка; делаем её прозрачной, чтобы были видны скруглённые углы bg_sheet
+    private fun makeSheetTransparent(dialog: com.google.android.material.bottomsheet.BottomSheetDialog) {
+        dialog.findViewById<android.view.View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundColor(android.graphics.Color.TRANSPARENT)
     }
 }

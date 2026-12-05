@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.benefind.checkapp.databinding.ActivityAdditiveDetailBinding
 import android.graphics.Color
 import android.view.View
+import androidx.core.content.ContextCompat
 
 class AdditiveDetailActivity : AppCompatActivity() {
 
@@ -30,11 +31,11 @@ class AdditiveDetailActivity : AppCompatActivity() {
             binding.detailStatus.text = "Статус: ${it.legality}"
 
             val statusColor = when (it.legality) {
-                "Разрешен", "Безопасен" -> "#3fb500"
-                "Вреден" -> "#FF9800"
-                else -> "#d42c2c"
+                "Разрешен", "Безопасен" -> R.color.status_safe
+                "Вреден" -> R.color.status_warn
+                else -> R.color.status_danger
             }
-            binding.detailStatus.setTextColor(Color.parseColor(statusColor))
+            binding.detailStatus.setTextColor(ContextCompat.getColor(this, statusColor))
 
             binding.detailDescription.text = it.description
         }

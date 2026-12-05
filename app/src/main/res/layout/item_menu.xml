@@ -3,8 +3,8 @@
     android:id="@+id/menuItemText"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp"
-    android:textColor="#000000"
-    android:textSize="18sp"
+    android:background="?android:attr/selectableItemBackground"
     android:fontFamily="@font/geologica_regular"
-    android:background="?android:attr/selectableItemBackground" />
+    android:padding="16dp"
+    android:textColor="@color/text_primary"
+    android:textSize="18sp" />

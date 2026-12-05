@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 
 class ResultDetailAdapter(private val items: List<Additive>) :
@@ -31,15 +32,16 @@ class ResultDetailAdapter(private val items: List<Additive>) :
         holder.resLegality.text = item.legality
         holder.resDescription.text = item.description
 
-        val color = if (item.legality == "Запрещен" || item.legality == "Опасен") {
-            Color.parseColor("#D42C2C") // Красный
+        val colorRes = if (item.legality == "Запрещен" || item.legality == "Опасен") {
+            R.color.status_danger // Красный
         }
         else if (item.legality == "Вреден") {
-            Color.parseColor("#FF9800")
+            R.color.status_warn
         }
         else {
-            Color.parseColor("#3FB500") // Зеленый
+            R.color.status_safe // Зеленый
         }
+        val color = ContextCompat.getColor(holder.itemView.context, colorRes)
 
         holder.resCode.setTextColor(color)
         holder.resLegality.setTextColor(color)
