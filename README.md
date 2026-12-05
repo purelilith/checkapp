@@ -2,8 +2,6 @@
 
 Android-приложение для быстрой проверки состава продуктов и косметики прямо в магазине. Находит пищевые добавки (E-коды) и косметические ингредиенты, показывает их статус и влияние на здоровье, а также работает локально на устройстве.
 
-In short: an Android app that checks food additives (E-codes) and cosmetic ingredients from photos or text input, shows safety statuses and descriptions, and stores its database locally. Kotlin · ViewBinding · Room.
-
 ## Возможности
 
 ### Распознавание и проверка состава
