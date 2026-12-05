@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.hilt)
-    id("kotlin-kapt")
+    id("kotlin-kapt") // нужен только для Room
 }
 
 android {
@@ -18,10 +17,16 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    androidResources {
+        localeFilters += listOf("ru", "en")
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true      // R8: вырезает неиспользуемый код и переименовывает классы
+            isShrinkResources = true    // вырезает неиспользуемые ресурсы
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+
         }
     }
 
@@ -34,27 +39,30 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = false
+    }
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json"
+            )
+        }
     }
 }
 
 dependencies {
-    // --- ML Kit & Coroutines ---
     implementation("com.google.mlkit:text-recognition:16.0.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
-    // --- ROOM ---
+    // --- Корутины ---
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+
+    // --- Room ---
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
-    implementation(libs.androidx.core)
     kapt(libs.room.compiler)
-
-    // --- HILT ---
-    implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
-    implementation(libs.hilt.navigation.compose)
-
-    // --- OCR & Maps ---
-    implementation("com.rmtheis:tess-two:9.1.0")
 
     // --- UI ---
     implementation(libs.androidx.core.ktx)
@@ -64,9 +72,8 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.cardview)
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.0")
 
-    // --- Testing ---
+    // --- Тесты ---
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

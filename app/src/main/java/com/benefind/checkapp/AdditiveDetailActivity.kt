@@ -3,7 +3,6 @@ package com.benefind.checkapp
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.benefind.checkapp.databinding.ActivityAdditiveDetailBinding
-import android.graphics.Color
 import android.view.View
 import androidx.core.content.ContextCompat
 

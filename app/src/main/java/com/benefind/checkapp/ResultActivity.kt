@@ -1,6 +1,5 @@
 package com.benefind.checkapp
 
-import android.graphics.Color
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.TextView

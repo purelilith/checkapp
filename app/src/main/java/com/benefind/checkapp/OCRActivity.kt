@@ -4,36 +4,25 @@ import android.Manifest
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.ImageDecoder
 import android.graphics.drawable.BitmapDrawable
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.provider.MediaStore
 import android.view.View
 import android.widget.*
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
-import androidx.lifecycle.lifecycleScope
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.*
 
 class OCRActivity : AppCompatActivity() {
 
     private lateinit var engCaptureImgBtn: Button
-    var recognizedAdditives = ""
+    private var recognizedAdditives = ""
     private lateinit var cameraImage: ImageView
     private lateinit var captureImgBtn: Button
     private lateinit var resultText: TextView
@@ -73,6 +62,7 @@ class OCRActivity : AppCompatActivity() {
             if (success) {
                 currentPhotoPath?.let { path ->
                     val bitmap = decodeSampledBitmapFromFile(path, 1024, 1024)
+                    File(path).delete() // фото больше не нужно, не копим файлы
                     processImage(bitmap)
                 }
             }
@@ -138,26 +128,10 @@ class OCRActivity : AppCompatActivity() {
     }
 
     private fun createImageFile(): File {
-        val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val storageDir: File? = getExternalFilesDir(Environment.DIRECTORY_PICTURES)
-        return File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir).apply {
+        val dir = File(cacheDir, "images").apply { mkdirs() }
+        return File.createTempFile("JPEG_", ".jpg", dir).apply {
             currentPhotoPath = absolutePath
         }
-    }
-
-    private fun getResizedBitmap(bitmap: Bitmap, maxSize: Int): Bitmap {
-        var width = bitmap.width
-        var height = bitmap.height
-
-        val bitmapRatio = width.toFloat() / height.toFloat()
-        if (bitmapRatio > 1) {
-            width = maxSize
-            height = (width / bitmapRatio).toInt()
-        } else {
-            height = maxSize
-            width = (height * bitmapRatio).toInt()
-        }
-        return Bitmap.createScaledBitmap(bitmap, width, height, true)
     }
 
     private fun captureImage() {
