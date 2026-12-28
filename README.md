@@ -54,7 +54,6 @@ SecondActivity (выбор способа)
 - Kotlin (`jvmTarget = 11`), ViewBinding, XML-разметки (`AppCompat`, `ConstraintLayout`, `RecyclerView`, `CardView`, `Material`)
 - Room (`room-runtime`, `room-ktx`, `room-compiler` через `kapt`) и `org.json.JSONArray` для предзаполнения из `assets/additives.json`
 - Google ML Kit Text Recognition (`com.google.mlkit:text-recognition:16.0.1`) и корутины (`kotlinx-coroutines-android`)
-- В зависимостях проекта также подключены `Hilt` и `tess-two`
 - `minSdk = 24`, `targetSdk = 34`, `compileSdk = 35`, Gradle 8.13.2 / AGP 8.13.2
 
 ## Структура проекта
